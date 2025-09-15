@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Stardew Gate</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: url('index-background.png') no-repeat center center fixed;
+      background-size: cover;
+      font-family: 'Press Start 2P', cursive;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      color: #fff;
+      text-align: center;
+    }
+    h1 {
+      margin-bottom: 30px;
+      text-shadow: 2px 2px #3e2c1c;
+    }
+    .pin-pad {
+      display: grid;
+      grid-template-columns: repeat(3, 80px);
+      grid-gap: 10px;
+    }
+    button {
+      font-size: 20px;
+      width: 64px;
+      height: 64px;
+      background-color: #c2b280;
+      border: 4px solid #5c4a1d;
+      box-shadow: 0 0 0 4px #fff, inset -2px -2px 0 #5c4a1d, inset 2px 2px 0 #e6d8a2;
+      color: #3e2c1c;
+      image-rendering: pixelated;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+    button:active {
+      transform: translateY(2px);
+      box-shadow: inset -1px -1px 0 #5c4a1d, inset 1px 1px 0 #e6d8a2;
+    }
+    #password {
+      margin-top: 20px;
+      font-size: 20px;
+      background: transparent;
+      border: none;
+      color: white;
+      text-align: center;
+      font-family: 'Press Start 2P', cursive;
+    }
+    .submit-button {
+      font-size: 16px;
+      width: 120px;
+      height: 48px;
+      margin-top: 20px;
+      background-color: #ffffff;
+      color: #3e2c1c;
+      border: 4px solid #3e2c1c;
+      box-shadow: 0 0 0 4px #fff, inset -2px -2px 0 #3e2c1c, inset 2px 2px 0 #d2b48c;
+      font-family: 'Press Start 2P', cursive;
+      image-rendering: pixelated;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+    .submit-button:active {
+      transform: translateY(2px);
+      box-shadow: inset -1px -1px 0 #3e2c1c, inset 1px 1px 0 #d2b48c;
+    }
+  </style>
+</head>
+<body>
+  <h1>Enter Your Secret Code</h1>
+
+  <div class="pin-pad">
+    <button onclick="addDigit(1)">1</button>
+    <button onclick="addDigit(2)">2</button>
+    <button onclick="addDigit(3)">3</button>
+    <button onclick="addDigit(4)">4</button>
+    <button onclick="addDigit(5)">5</button>
+    <button onclick="addDigit(6)">6</button>
+    <button onclick="addDigit(7)">7</button>
+    <button onclick="addDigit(8)">8</button>
+    <button onclick="addDigit(9)">9</button>
+  </div>
+
+  <input type="password" id="password" readonly />
+  <button class="submit-button" onclick="submitPin()">Submit</button>
+
+  <script>
+    let input = '';
+    const correctPin = '7925'; // Customize your PIN here
+
+    function addDigit(digit) {
+      input += digit;
+      document.getElementById('password').value = '*'.repeat(input.length);
+    }
+
+    function submitPin() {
+      if (input === correctPin) {
+        // Store flag in sessionStorage
+        sessionStorage.setItem('fromIndex', 'true');
+        window.location.href = 'journey.html';
+      } else {
+        alert('Wrong PIN!');
+        input = '';
+        document.getElementById('password').value = '';
+      }
+    }
+  </script>
+</body>
+</html>

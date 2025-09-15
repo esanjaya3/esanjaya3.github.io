@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Stardew Journey</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  body {
+    background: url('index-background.png') no-repeat center center fixed;
+    background-size: cover;
+    font-family: 'Press Start 2P', cursive;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    color: #fff;
+    text-align: center;
+  }
+  h1 {
+    margin-bottom: 10px;
+    text-shadow: 2px 2px #3e2c1c;
+  }
+  #countdown {
+    font-size: 16px;
+    margin-bottom: 20px;
+    text-shadow: 1px 1px #3e2c1c;
+  }
+  .camera-button {
+    background: url('journey-background.png') no-repeat center center;
+    background-size: contain;
+    width: 80px;
+    height: 80px;
+    image-rendering: pixelated;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+    border: none;
+    outline: none;
+  }
+  .camera-button:active {
+    transform: scale(0.95);
+  }
+  .camera-button:hover {
+    box-shadow: 0 0 8px #fff;
+  }
+</style>
+<script>
+// Access control: only allow if sessionStorage flag is set
+document.addEventListener("DOMContentLoaded", function() {
+  if (sessionStorage.getItem('fromIndex') !== 'true') {
+    window.location.href = 'index.html';
+  }
+});
+
+// Disable back button
+history.pushState(null, "", location.href);
+window.addEventListener("popstate", function () {
+  history.pushState(null, "", location.href);
+});
+</script>
+</head>
+<body>
+  <h1>Your Stardew Journey Begins</h1>
+  <div id="countdown"></div>
+  <button class="camera-button" onclick="startJourney()"></button>
+
+<script>
+function updateElapsed() {
+  const startDate = new Date(2025, 8, 7, 0, 0, 0); // 8 = September
+  const now = new Date();
+
+  let years = now.getFullYear() - startDate.getFullYear();
+  let months = now.getMonth() - startDate.getMonth();
+  let days = now.getDate() - startDate.getDate();
+  let hours = now.getHours() - startDate.getHours();
+  let minutes = now.getMinutes() - startDate.getMinutes();
+  let seconds = now.getSeconds() - startDate.getSeconds();
+
+  if (seconds < 0) { seconds += 60; minutes--; }
+  if (minutes < 0) { minutes += 60; hours--; }
+  if (hours < 0) { hours += 24; days--; }
+  if (days < 0) {
+    const prevMonthDays = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+    days += prevMonthDays;
+    months--;
+  }
+  if (months < 0) { months += 12; years--; }
+
+  const pad = (n) => String(n).padStart(2, '0');
+  document.getElementById('countdown').textContent =
+    `${pad(years)}y:${pad(months)}m:${pad(days)}d:${pad(hours)}h:${pad(minutes)}m:${pad(seconds)}s`;
+}
+
+setInterval(updateElapsed, 1000);
+updateElapsed();
+</script>
+</body>
+</html>
